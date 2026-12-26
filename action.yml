@@ -1,0 +1,24 @@
+name: repo-beetles
+description: Draw every repo of an account as a beetle in a museum drawer (SVG).
+author: Ha Le
+branding: { icon: archive, color: green }
+inputs:
+  user:
+    description: The GitHub account to draw
+    default: ${{ github.repository_owner }}
+  out:
+    description: The file to write
+    default: drawer.svg
+  max:
+    description: Most beetles in the drawer, 1 to 100
+    default: "40"
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        BEETLES_USER: ${{ inputs.user }}
+        BEETLES_OUT: ${{ inputs.out }}
+        BEETLES_MAX: ${{ inputs.max }}
+        GITHUB_TOKEN: ${{ github.token }}
+      run: node "$GITHUB_ACTION_PATH/beetles.mjs" "$BEETLES_USER" --out "$BEETLES_OUT" --max "$BEETLES_MAX"

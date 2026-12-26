@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>repo-beetles: every repo a beetle, pinned in a museum drawer</title>
+<meta name="description" content="Type a GitHub name. Every public repo becomes a beetle, pinned in a museum drawer. Download it as SVG or PNG.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://api.github.com">
+<style>
+:root { --wall: oklch(.27 .03 165); --wall-low: oklch(.22 .026 165); --line: oklch(.4 .035 160); --paper: oklch(.955 .025 88); --ink: oklch(.29 .035 60); --text: oklch(.93 .018 95); --soft: oklch(.79 .025 110); --brass: oklch(.79 .115 84); --brass-low: oklch(.62 .11 76); }
+* { box-sizing: border-box; }
+html { background: var(--wall); color: var(--text); font: 17px/1.6 "Gill Sans", "Gill Sans Nova", "Gill Sans MT", Candara, "Trebuchet MS", sans-serif; scroll-behavior: smooth; }
+body { margin: 0; background: radial-gradient(120% 700px at 30% 0, oklch(.33 .035 160), transparent), var(--wall); }
+main, footer { width: min(1180px, 100% - 32px); margin: 0 auto; }
+h1, h2 { font-weight: 500; line-height: 1.08; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 6.4vw, 4.7rem); }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
+p { max-width: 64ch; margin: 12px 0; }
+a { color: var(--brass); text-underline-offset: 3px; }
+header { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .9fr); gap: 32px 64px; align-items: end; padding: 48px 0 32px; }
+header p { color: var(--soft); margin-bottom: 0; }
+.mark { font-size: 1rem; color: var(--brass); margin: 0 0 12px; }
+form { background: var(--paper); color: var(--ink); padding: 16px 20px 20px; transform: rotate(-.8deg); box-shadow: 0 2px 2px oklch(.1 .02 160 / .5), 0 14px 30px oklch(.1 .02 160 / .35); position: relative; }
+form::before { content: ""; position: absolute; left: 50%; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffd9d2, #b3171c 45%, #5b070b); box-shadow: 2px 4px 4px oklch(.2 .03 60 / .5); }
+label { display: block; font-size: .95rem; }
+.ask { display: flex; gap: 12px; align-items: end; }
+input { flex: 1; min-width: 0; font: inherit; font-size: 1.5rem; color: inherit; background: none; border: 0; border-bottom: 2px solid oklch(.29 .035 60 / .45); padding: 4px 0; border-radius: 0; transition: border-color .18s ease-out; }
+input:focus { outline: 0; border-color: #b3171c; }
+button, .button { font: inherit; color: oklch(.24 .04 60); background: linear-gradient(oklch(.86 .1 88), var(--brass) 50%, oklch(.71 .115 80)); border: 1px solid oklch(.42 .08 70); border-radius: 5px; padding: 9px 18px; cursor: pointer; transition: transform .15s ease-out, filter .15s ease-out; }
+button:hover { filter: brightness(1.08); } button:active { transform: scale(.97); }
+button[disabled] { filter: grayscale(.6) brightness(.85); cursor: default; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+form :focus-visible { outline-color: #b3171c; }
+.plain { background: none; color: var(--text); border-color: var(--line); }
+.line { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; margin: 0 0 12px; min-height: 44px; }
+#say { margin: 0; color: var(--brass); }
+.show { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+#drawer { filter: drop-shadow(0 24px 30px oklch(.12 .02 160 / .6)); }
+#drawer svg { display: block; width: 100%; height: auto; }
+#drawer .beetle { cursor: pointer; outline-offset: 2px; }
+#drawer .in { transform-box: fill-box; transform-origin: center; transition: transform .16s ease-out; }
+#drawer .beetle:hover .in, #drawer .beetle:focus-visible .in { transform: scale(1.1); }
+.dropping .in { animation: land .42s cubic-bezier(.2, .9, .3, 1.15) both; animation-delay: calc(var(--i) * 32ms); }
+.dropping .shade { animation: fade .4s ease-out both; animation-delay: var(--end); }
+@keyframes land { from { opacity: 0; transform: translateY(-70px) scale(1.25); } }
+@keyframes fade { from { opacity: 0; } }
+#card { background: var(--paper); color: var(--ink); padding: 20px; position: sticky; top: 16px; box-shadow: 0 2px 2px oklch(.1 .02 160 / .5), 0 14px 30px oklch(.1 .02 160 / .35); }
+#card h3 { margin: 8px 0 0; font-weight: 500; font-size: 1.35rem; line-height: 1.2; overflow-wrap: anywhere; }
+#card h3 a { color: inherit; }
+#card .latin { font-style: italic; margin: 0 0 12px; color: oklch(.42 .05 60); }
+#card svg { display: block; margin: 0 auto; max-width: 100%; }
+dl { margin: 0; font-size: .95rem; line-height: 1.38; } dt { font-weight: 600; margin-top: 8px; } dd { margin: 0; }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; align-items: center; }
+.tools select { font: inherit; color: var(--text); background: var(--wall-low); border: 1px solid var(--line); border-radius: 5px; padding: 10px 14px; appearance: none; text-align: center; }
+section { padding: 72px 0 0; }
+.pin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 64px; }
+pre { background: var(--wall-low); border: 1px solid var(--line); padding: 16px; margin: 8px 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+.parts { columns: 2 340px; column-gap: 64px; padding: 0; margin: 24px 0 40px; list-style: none; }
+.parts li { break-inside: avoid; border-top: 1px solid var(--line); padding: 10px 0; }
+.parts b { font-weight: 600; color: var(--brass); }
+.kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(178px, 46%), 1fr)); gap: 2px; background: oklch(.83 .04 84); padding: 2px; color: var(--ink); }
+.kinds div { background: var(--paper); padding: 16px 12px; text-align: center; font-size: .92rem; line-height: 1.35; }
+.kinds svg { display: block; margin: 0 auto 8px; height: 132px; width: auto; max-width: 100%; } .kinds b { display: block; font-size: 1.05rem; font-weight: 600; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px; margin-top: 24px; }
+.gallery a { display: block; text-decoration: none; color: var(--text); transition: transform .2s ease-out; } .gallery a:hover { transform: translateY(-4px); }
+.gallery img { width: 100%; display: block; aspect-ratio: 1200 / 1150; object-fit: contain; object-position: bottom; }
+footer { padding: 72px 0 48px; color: var(--soft); font-size: .95rem; }
+@media (max-width: 900px) { header, .pin { grid-template-columns: minmax(0, 1fr); align-items: start; } .show { grid-template-columns: minmax(0, 1fr); } #card { position: static; } }
+@media (max-width: 480px) { .ask { flex-wrap: wrap; } .ask button { width: 100%; } input { flex-basis: 100%; } section { padding-top: 48px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><p class="mark">repo-beetles</p><h1>Every repo you own is a beetle.</h1><p>Type a GitHub name to open the drawer. Most parts of a beetle are facts about the repo: forks grow horns, stars colour the pin, years leave grooves and dust, and a new repo glows.</p></div>
+  <form id="form"><label for="name">Whose drawer?</label><div class="ask"><input id="name" name="name" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="39" placeholder="GitHub name"><button id="go">Open it</button></div></form>
+</header>
+<div class="line"><p id="say" role="status" aria-live="polite"></p><button class="plain" id="again" hidden>Ask GitHub now</button></div>
+<div class="show"><div><div id="drawer"></div><div class="tools"><button id="svg">Download SVG</button><button id="png">Download PNG</button><label for="max">Most beetles</label><select id="max"><option>12</option><option>24</option><option selected>40</option><option>60</option></select></div></div><aside id="card" aria-live="polite"></aside></div>
+
+<section class="pin"><div><h2>Pin it on your profile</h2><p>Download the SVG as <code>drawer.svg</code>, put it into your profile repo (the one named like your account), and add this line to its README. To have it drawn again every week, use the <a href="https://github.com/vanthienha199/repo-beetles#keep-it-fresh">GitHub Action</a>.</p></div><div><pre id="snippet">[![My repos as beetles](drawer.svg)](https://github.com/vanthienha199/repo-beetles)</pre><button class="plain" id="copy">Copy the line</button></div></section>
+
+<section><h2>How a beetle is grown</h2><p>The same repo with the same facts always grows the same beetle. The family comes from the first rule below that fits. The language never decides the family, only the colour.</p>
+<ul class="parts"><li><b>Colour</b> starts from the language. A second colour lies next to it, always on the same side for one language. How far is drawn by lot, and more stars push it further.</li><li><b>Body size</b> is the size of the repo on GitHub.</li><li><b>Horns, jaws, snout or feelers</b> get longer with more forks.</li><li><b>The pin</b> is silver from 100 stars, gold from 1,000, ruby from 10,000.</li><li><b>Shine</b> is stars, too.</li><li><b>Grooves</b>, on families that have them, count the years. Nine at most.</li><li><b>Spots</b> on ladybirds, tortoise beetles and diving beetles count the open issues. Nineteen at most. GitHub counts open pull requests as issues.</li><li><b>The glow</b> under the tail means the repo is less than a year old.</li><li><b>Dust, faded shells and lost feet</b> mean years without a push.</li><li><b>The pattern</b> (stripes, bands, flecks, eyes on a click beetle) is drawn by lot from the repo name. It means nothing.</li></ul>
+<div class="kinds" id="kinds"></div></section>
+
+<section><h2>Some drawers to open</h2><p>Public facts, read on <span id="day"></span>. These people and groups have nothing to do with this project and did not ask for it. A click opens the saved copy. To see the facts of today, type the name.</p><div class="gallery" id="gallery"></div></section>
+</main>
+<footer><p>Your browser asks GitHub one question about the public repos of the name you type. Nothing goes anywhere else, and there are no cookies. The answer stays in this tab until you close it. Not made by or connected with GitHub, or with any person or group whose drawer you see. The families are inspired by real beetles, the Latin is a joke. MIT licence, Ha Le.</p></footer>
+<script type="module">
+/*CODE*/
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+// The accounts shown in the gallery. The first one is open when the page opens, so it is a group and not a person.
+export const NAMES = ['nasa', 'rust-lang', 'Homebrew', 'apple', 'octocat', 'torvalds', 'antirez', 'karpathy', 'simonw', 'BurntSushi', 'sindresorhus', 'mitchellh'];
