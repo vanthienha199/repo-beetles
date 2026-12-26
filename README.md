@@ -2,9 +2,13 @@
 
 **See the public repos of a GitHub account as beetles, pinned in a museum drawer.**
 
-![A museum drawer of 24 beetles for the most starred public repos of nasa: Hercules beetles, stag beetles, weevils and more](assets/hero.png)
+![A drawer of 24 beetles: the most starred public repos of nasa](assets/hero.png)
 
 <sub>The drawer of the GitHub account `nasa`, drawn by `node scripts/art.mjs hero` from [saved facts](gallery/nasa.json). Public facts, read on December 25, 2026. NASA has no connection to this project.</sub>
+
+The film:
+
+https://github.com/user-attachments/assets/32da8d1d-c818-4fbb-861e-0331a4ec1f60
 
 **Check it on your machine:** the saved facts of `nasa` give 24 beetles in 8 families, without asking GitHub. You need git and Node 18 or newer, and no packages.
 
