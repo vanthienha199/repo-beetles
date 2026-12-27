@@ -19,7 +19,7 @@ p { max-width: 64ch; margin: 12px 0; }
 a { color: var(--brass); text-underline-offset: 3px; }
 header { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .9fr); gap: 32px 64px; align-items: end; padding: 48px 0 32px; }
 header p { color: var(--soft); margin-bottom: 0; }
-.mark { font-size: 1rem; color: var(--brass); margin: 0 0 12px; }
+.mark { font-size: 1rem; color: var(--brass); margin: 0 0 12px; } .mark .src { margin-left: 16px; font-size: .9rem; }
 form { background: var(--paper); color: var(--ink); padding: 16px 20px 20px; transform: rotate(-.8deg); box-shadow: 0 2px 2px oklch(.1 .02 160 / .5), 0 14px 30px oklch(.1 .02 160 / .35); position: relative; }
 form::before { content: ""; position: absolute; left: 50%; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffd9d2, #b3171c 45%, #5b070b); box-shadow: 2px 4px 4px oklch(.2 .03 60 / .5); }
 label { display: block; font-size: .95rem; }
@@ -73,13 +73,13 @@ footer { padding: 72px 0 48px; color: var(--soft); font-size: .95rem; }
 <body>
 <main>
 <header>
-  <div><p class="mark">repo-beetles</p><h1>Every repo you own is a beetle.</h1><p>Type a GitHub name to open the drawer. Most parts of a beetle are facts about the repo: forks grow horns, stars colour the pin, years leave grooves and dust, and a new repo glows.</p></div>
+  <div><p class="mark">repo-beetles <a class="src" href="https://github.com/vanthienha199/repo-beetles">The code, on GitHub</a></p><h1>Every repo you own is a beetle.</h1><p>Type a GitHub name to open the drawer. Most parts of a beetle are facts about the repo: forks grow horns, stars colour the pin, years leave grooves and dust, and a new repo glows.</p></div>
   <form id="form"><label for="name">Whose drawer?</label><div class="ask"><input id="name" name="name" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="39" placeholder="GitHub name"><button id="go">Open it</button></div></form>
 </header>
 <div class="line"><p id="say" role="status" aria-live="polite"></p><button class="plain" id="again" hidden>Ask GitHub now</button></div>
 <div class="show"><div><div id="drawer"></div><div class="tools"><button id="svg">Download SVG</button><button id="png">Download PNG</button><label for="max">Most beetles</label><select id="max"><option>12</option><option>24</option><option selected>40</option><option>60</option></select></div></div><aside id="card" aria-live="polite"></aside></div>
 
-<section class="pin"><div><h2>Pin it on your profile</h2><p>Download the SVG as <code>drawer.svg</code>, put it into your profile repo (the one named like your account), and add this line to its README. To have it drawn again every week, use the <a href="https://github.com/vanthienha199/repo-beetles#keep-it-fresh">GitHub Action</a>.</p></div><div><pre id="snippet">[![My repos as beetles](drawer.svg)](https://github.com/vanthienha199/repo-beetles)</pre><button class="plain" id="copy">Copy the line</button></div></section>
+<section class="pin"><div><h2>Pin it on your profile</h2><p>Download the SVG as <code>drawer.svg</code>, put it into your profile repo (the one named like your account), and add this line to its README. To have it drawn again every week, use the <a href="https://github.com/vanthienha199/repo-beetles#keep-it-fresh">GitHub Action</a>. If you like your drawer, <a href="https://github.com/vanthienha199/repo-beetles">a star on GitHub</a> helps other people find it.</p></div><div><pre id="snippet">[![My repos as beetles](drawer.svg)](https://github.com/vanthienha199/repo-beetles)</pre><button class="plain" id="copy">Copy the line</button></div></section>
 
 <section><h2>How a beetle is grown</h2><p>The same repo with the same facts always grows the same beetle. The family comes from the first rule below that fits. The language never decides the family, only the colour.</p>
 <ul class="parts"><li><b>Colour</b> starts from the language. A second colour lies next to it, always on the same side for one language. How far is drawn by lot, and more stars push it further.</li><li><b>Body size</b> is the size of the repo on GitHub.</li><li><b>Horns, jaws, snout or feelers</b> get longer with more forks.</li><li><b>The pin</b> is silver from 100 stars, gold from 1,000, ruby from 10,000.</li><li><b>Shine</b> is stars, too.</li><li><b>Grooves</b>, on families that have them, count the years. Nine at most.</li><li><b>Spots</b> on ladybirds, tortoise beetles and diving beetles count the open issues. Nineteen at most. GitHub counts open pull requests as issues.</li><li><b>The glow</b> under the tail means the repo is less than a year old.</li><li><b>Dust, faded shells and lost feet</b> mean years without a push.</li><li><b>The pattern</b> (stripes, bands, flecks, eyes on a click beetle) is drawn by lot from the repo name. It means nothing.</li></ul>
