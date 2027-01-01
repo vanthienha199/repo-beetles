@@ -11,5 +11,4 @@
 - Upload `assets/social-preview.png` in the settings of the repo.
 - Look at `README.md` on github.com: do the three SVG drawers show with their shadows?
 - Click through the page once by hand in Chrome and in Firefox, with both downloads. Then change the line about browsers under "Limits".
-- Run the workflow of the README once in a real profile repo, by hand. Then change the line about the Action under "Limits".
 - Fill in the date in `CHANGELOG.md`.

@@ -57,7 +57,7 @@ jobs:
   draw:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: vanthienha199/repo-beetles@v0.1.0
         with: { max: 24 }
       - run: |
@@ -114,7 +114,7 @@ One question to GitHub's public search: your public repos that are not forks. It
 - "Size" is what GitHub reports for the repo, not lines of code. A small repo with one big video is a heavy beetle.
 - Without a token GitHub allows about 10 searches a minute for one address.
 - A drawer with 40 beetles is an SVG of about 800 KB, 140 KB when packed.
-- The Action was tested by running its command on a Mac, not yet inside GitHub. Windows, Linux and Firefox are untested. Chrome and Safari's engine were tested by a script, not by hand.
+- The Action runs in [my own profile](https://github.com/vanthienha199) since January 1, 2027. Scripts test the command on Linux, macOS and Windows, and the page in Chrome and Safari's engine. Firefox is untested.
 
 ## Gallery
 
